@@ -1,17 +1,26 @@
-# NanoPro
+# NanoPro — Minimal AI Image Studio
 
-A minimal AI image studio powered by Google's official `@google/genai` JavaScript SDK.
+A clean, responsive image generation and editing app built with Express and Google's official `@google/genai` SDK.
 
-## Models
+## Modes
 
-- **Create image:** Nano Banana Pro — `gemini-3-pro-image-preview`
-- **Edit image:** Nano Banana 2.1 — `gemini-nano-banana-2.1`
+- **Create:** Nano Banana Pro — `gemini-3-pro-image`
+- **Edit:** Nano Banana 2.1 — `gemini-nano-banana-2.1`
+
+## Features
+
+- Minimal, responsive interface
+- Text-to-image generation and image editing
+- Up to 14 reference images for editing (15 MB each)
+- Aspect ratio controls
+- 1K, 2K and 4K output-size controls
+- Preview and download generated images
+- API key kept on the server
 
 ## Requirements
 
 - Node.js 22+
-- A Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey)
-- API access and billing/availability for the selected models
+- Gemini API key and access to the selected models
 
 ## Run locally
 
@@ -19,7 +28,7 @@ A minimal AI image studio powered by Google's official `@google/genai` JavaScrip
 npm install
 ```
 
-Set your API key as an environment variable (never put it in frontend code):
+Set the API key in your terminal:
 
 **macOS/Linux**
 ```bash
@@ -37,16 +46,18 @@ Open http://localhost:3000.
 
 ## Deploy
 
-Deploy as a Node.js web service. Set:
+Deploy as a Node.js web service:
 
 - Build command: `npm install`
 - Start command: `npm start`
-- Environment variable: `GEMINI_API_KEY` = your secret API key
+- Environment variable: `GEMINI_API_KEY` = your Gemini API key
 
-Do not commit your API key or expose it in browser JavaScript.
+Never commit your API key or put it in browser-side JavaScript.
 
-## Notes
+## Model availability
 
-- Image editing accepts up to 6 reference images, max 15 MB each.
-- Generated images are returned to the browser for download and are not saved to a database.
-- Model access, pricing, and quotas depend on your Google AI account and API availability.
+The app uses these model IDs:
+- `gemini-3-pro-image`
+- `gemini-nano-banana-2.1`
+
+Model access, supported API surface, billing and quotas depend on your Google account and project configuration. The model IDs are documented on Google's Gemini platform documentation.
