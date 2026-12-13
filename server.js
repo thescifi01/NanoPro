@@ -2,7 +2,7 @@ import express from "express";
 import multer from "multer";
 import { GoogleGenAI } from "@google/genai";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const app = express();
 const upload = multer({
@@ -76,4 +76,8 @@ app.use((error, _req, res, _next) => {
   res.status(400).json({ error: error?.message || "Invalid upload." });
 });
 
-app.listen(PORT, () => console.log(`NanoPro is running on port ${PORT}`));
+export default app;
+
+if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
+  app.listen(PORT, () => console.log(`NanoPro is running on port ${PORT}`));
+}
