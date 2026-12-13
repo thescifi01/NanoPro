@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b10"><title>NanoPro — AI Image Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">N</span><span>Nano<span class="brand-accent">Pro</span><small>AI IMAGE STUDIO</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-mode="generate"><span>✦</span> Create image</button>
+      <button class="nav-item" data-mode="edit"><span>⌁</span> Edit image</button>
+      <div class="side-bottom"><div class="status-dot"></div><div><b>Gemini API</b><small id="api-status">Checking connection…</small></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Create image</b></div><a class="github-link" href="https://github.com/thescifi01/NanoPro" target="_blank" rel="noreferrer">GitHub ↗</a></header>
+      <section class="intro"><div class="eyebrow"><span></span> YOUR CREATIVE CANVAS</div><h1 id="page-title">Imagine it.<br><em>Generate it.</em></h1><p id="page-desc">Turn your ideas into stunning visuals with Nano Banana Pro.</p></section>
+      <section class="studio">
+        <div class="panel">
+          <div class="panel-heading"><div><span class="step">01</span><b id="task-heading">Describe your image</b></div><span class="model-chip" id="model-chip">✦ Nano Banana Pro</span></div>
+          <div class="upload-zone" id="upload-zone">
+            <input id="file-input" type="file" accept="image/png,image/jpeg,image/webp,image/heic,image/heif" multiple hidden>
+            <div class="upload-icon">↑</div><b>Drop reference images here</b><span>or <button class="text-button" id="browse">browse files</button></span><small>PNG, JPG, WEBP · up to 15 MB each · max 6 images</small>
+            <div id="file-list" class="file-list"></div>
+          </div>
+          <label class="field-label" for="prompt" id="prompt-label">YOUR PROMPT</label>
+          <textarea id="prompt" rows="5" placeholder="A cinematic editorial portrait of a futuristic explorer standing in a neon-lit Tokyo street at night, shot on 85mm lens…"></textarea>
+          <div class="prompt-footer"><span>Be specific for better results</span><span id="char-count">0 / 3000</span></div>
+          <div class="controls"><div class="control-info"><span class="control-icon">◈</span><div><b id="selected-model">Nano Banana Pro</b><small id="model-caption">High quality · detailed generation</small></div></div><button class="generate-btn" id="generate"><span>✦</span> <span id="button-text">Generate image</span></button></div>
+          <p class="fine-print">Your API key stays on the server. Images are processed by Google Gemini.</p>
+        </div>
+        <div class="result-panel">
+          <div class="result-head"><div><span class="step">02</span><b>Your result</b></div><span class="result-state" id="result-state">WAITING FOR PROMPT</span></div>
+          <div class="result-canvas" id="result-canvas"><div class="empty-state"><div class="empty-art"><span>✧</span><span>✦</span><span>✧</span><div class="empty-orb"></div></div><b>Your masterpiece starts here</b><p>Write a prompt and hit generate to bring your idea to life.</p></div></div>
+          <div class="result-actions" id="result-actions" hidden><span id="result-model"></span><button id="download-btn">↓ Download image</button></div>
+        </div>
+      </section>
+      <footer>Made for creators <span>·</span> Powered by Google Gemini</footer>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body></html>
