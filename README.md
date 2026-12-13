@@ -61,3 +61,15 @@ The app uses these model IDs:
 - `gemini-nano-banana-2.1`
 
 Model access, supported API surface, billing and quotas depend on your Google account and project configuration. The model IDs are documented on Google's Gemini platform documentation.
+
+
+## Gallery
+
+NanoPro automatically saves each successful generated or edited image to the browser's local IndexedDB database.
+
+- Open **Gallery** in the top navigation to view saved images.
+- Preview an image by selecting its thumbnail.
+- Download or delete individual images.
+- Clear the entire gallery from the Gallery page.
+- Gallery data is local to the current browser and device. It is not synced between devices, users, or browsers and may be cleared if browser site data is removed.
+- No gallery database or image hosting service is required.
