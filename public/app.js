@@ -1,5 +1,24 @@
 const $ = (id) => document.getElementById(id);
 let mode = "generate";
+
+const THEME_KEY = "nanopro-theme";
+function applyTheme(theme) {
+  const dark = theme === "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  $("theme-icon").textContent = dark ? "☀" : "☾";
+  $("theme-toggle").setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  $("theme-toggle").title = dark ? "Switch to light mode" : "Switch to dark mode";
+  $("theme-toggle").querySelector(".theme-label").textContent = dark ? "Light mode" : "Dark mode";
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#111210" : "#f7f7f5");
+}
+const savedTheme = localStorage.getItem(THEME_KEY);
+applyTheme(savedTheme === "dark" ? "dark" : "light");
+$("theme-toggle").addEventListener("click", () => {
+  const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  localStorage.setItem(THEME_KEY, nextTheme);
+  applyTheme(nextTheme);
+});
+
 let selectedFiles = [];
 let generatedUrl = null;
 let currentImageBlob = null;
